@@ -1,0 +1,13 @@
+{
+  "total_requests": 6,
+  "unique_ips": 3,
+  "methods": {
+    "GET": 5,
+    "POST": 1
+  },
+  "status_codes": {
+    "200": 5,
+    "401": 1
+  },
+  "top_path": "/index.html"
+}

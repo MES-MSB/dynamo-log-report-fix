@@ -1,0 +1,35 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.14, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 2 items
+
+../tests/test_outputs.py .F                                              [100%]
+
+=================================== FAILURES ===================================
+__________________________ test_report_is_valid_json ___________________________
+
+    def test_report_is_valid_json():
+        data = json.loads(REPORT.read_text())
+    
+        assert isinstance(data, dict)
+    
+        required = [
+            "total_requests",
+            "unique_ips",
+            "methods",
+            "status_codes",
+            "top_path",
+        ]
+    
+        for key in required:
+>           assert key in data, f"Missing key: {key}"
+E           AssertionError: Missing key: methods
+E           assert 'methods' in {'top_path': '/index.html', 'total_requests': 6, 'unique_ips': 3}
+
+/tests/test_outputs.py:25: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_report_exists
+FAILED ../tests/test_outputs.py::test_report_is_valid_json - AssertionError: ...
+========================= 1 failed, 1 passed in 0.05s ==========================
